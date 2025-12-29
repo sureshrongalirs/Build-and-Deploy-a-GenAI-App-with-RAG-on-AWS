@@ -1,5 +1,5 @@
 # docker build --platform linux/x86_64 -t gen_ai_agent .  
-FROM python:3.11-slim
+FROM python:3.10-slim
 
 WORKDIR /app
 

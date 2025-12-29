@@ -10,12 +10,23 @@ from llama_index.core.query_engine import RetrieverQueryEngine
 from llama_index.core.tools import QueryEngineTool
 from llama_index.core.agent.workflow import ReActAgent
 from llama_index.core.llms import ChatMessage, MessageRole
+from llama_index.llms.bedrock import Bedrock
 
 retriever = AmazonKnowledgeBasesRetriever(
         knowledge_base_id=os.getenv("BEDROCK_KNOWLEDGE_BASE_ID"),
         retrieval_config={"vectorSearchConfiguration": {"numberOfResults": 3}},
     )
 llm = OpenAI(model=os.getenv("OPENAI_MODEL"))
+
+
+
+#llm = Bedrock(
+#    model="anthropic.claude-3-sonnet-20240229-v1:0",
+#   region_name="ap-south-1",
+#    max_tokens=1024,
+#    temperature=0.1
+#)
+
 
 _knowledge_base_tool = QueryEngineTool.from_defaults(
     query_engine=RetrieverQueryEngine(retriever=retriever),
@@ -35,6 +46,7 @@ agent = ReActAgent(
         "Always provide clear and concise answers based on the retrieved information."
         "You must use English language for your responses and provide the answer in a concise manner."
     ),
+    streaming=False
 )
 
 
